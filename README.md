@@ -1,70 +1,188 @@
-# Getting Started with Create React App
+# User Management System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, responsive React.js application built with international standards for user management and authentication.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+- **Authentication System**: Secure login with JWT token management
+- **User Management**: Complete CRUD operations for user data
+- **Responsive Design**: Mobile-first approach with Ant Design components
+- **State Management**: Redux Toolkit for predictable state management
+- **Routing**: Protected routes with React Router
+- **Error Handling**: Comprehensive error boundaries and loading states
+- **Testing**: Unit tests with React Testing Library
+- **Accessibility**: WCAG compliant components
 
-### `npm start`
+## 🛠️ Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **React 19.2.0** - Latest React with hooks
+- **Redux Toolkit** - Modern Redux with less boilerplate
+- **Ant Design** - Enterprise-class UI components
+- **React Router DOM** - Declarative routing
+- **Axios** - HTTP client for API calls
+- **React Testing Library** - Testing utilities
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 📦 Installation
 
-### `npm test`
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd users-management
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+2. Install dependencies:
+```bash
+npm install
+```
 
-### `npm run build`
+3. Start the development server:
+```bash
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+4. Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🏗️ Project Structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+src/
+├── components/          # Reusable UI components
+│   ├── ErrorBoundary.jsx
+│   ├── LoadingSpinner.jsx
+│   ├── ProtectedRoute.jsx
+│   ├── PublicRoute.jsx
+│   └── UserModal.jsx
+├── pages/              # Page components
+│   ├── LoginPage.jsx
+│   ├── DashboardPage.jsx
+│   └── __tests__/      # Page tests
+├── store/              # Redux store and slices
+│   ├── index.js
+│   ├── authSlice.js
+│   └── usersSlice.js
+├── services/           # API services
+│   ├── api.js
+│   └── userService.js
+├── hooks/              # Custom React hooks
+├── utils/              # Utility functions
+├── App.js              # Main App component
+├── App.css             # Global styles
+└── index.js            # Entry point
+```
 
-### `npm run eject`
+## 🔐 Authentication
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The application uses JWT tokens for authentication:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **Login**: `POST /login` with username and password
+- **Token Storage**: Secure localStorage implementation
+- **Auto-logout**: Automatic logout on token expiration
+- **Protected Routes**: Route protection based on authentication status
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Demo Credentials
+- Username: `emilys`
+- Password: `emilyspass`
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 👥 User Management
 
-## Learn More
+### Features
+- **View Users**: Paginated user list with avatars
+- **Create User**: Add new users with validation
+- **Edit User**: Update existing user information
+- **Delete User**: Remove users with confirmation
+- **Search & Filter**: Advanced user filtering capabilities
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### API Endpoints
+- `GET /users?skip=0&limit=6` - Fetch paginated users
+- `GET /users/:id` - Fetch single user
+- `POST /users/add` - Create new user
+- `PUT /users/:id` - Update user
+- `DELETE /users/:id` - Delete user
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🎨 UI/UX Features
 
-### Code Splitting
+- **Modern Design**: Clean, professional interface
+- **Responsive Layout**: Works on all device sizes
+- **Loading States**: Smooth loading indicators
+- **Error Handling**: User-friendly error messages
+- **Accessibility**: Keyboard navigation and screen reader support
+- **Animations**: Subtle transitions and hover effects
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🧪 Testing
 
-### Analyzing the Bundle Size
+Run tests with:
+```bash
+npm test
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Test Coverage
+- **Unit Tests**: Component functionality testing
+- **Integration Tests**: User flow testing
+- **Error Boundary Tests**: Error handling verification
 
-### Making a Progressive Web App
+## 🚀 Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Build for Production
+```bash
+npm run build
+```
 
-### Advanced Configuration
+### Environment Variables
+Create a `.env` file:
+```
+REACT_APP_API_BASE_URL=https://dummyjson.com
+REACT_APP_ENVIRONMENT=production
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 📱 Responsive Design
 
-### Deployment
+The application is fully responsive with breakpoints:
+- **Mobile**: < 576px
+- **Tablet**: 576px - 768px
+- **Desktop**: > 768px
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🔧 Development Guidelines
 
-### `npm run build` fails to minify
+### Code Standards
+- **ESLint**: Airbnb configuration
+- **Prettier**: Code formatting
+- **Conventional Commits**: Standardized commit messages
+- **Component Structure**: Functional components with hooks
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Best Practices
+- **Single Responsibility**: Each component has one purpose
+- **Reusability**: DRY principle implementation
+- **Performance**: Memoization and lazy loading
+- **Security**: Input validation and XSS protection
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+1. **Login not working**: Check API endpoint and credentials
+2. **Styling issues**: Ensure Ant Design CSS is imported
+3. **Routing problems**: Verify React Router setup
+4. **State not updating**: Check Redux store configuration
+
+### Debug Mode
+Enable debug mode by setting `NODE_ENV=development` in your environment.
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Create a Pull Request
+
+## 📞 Support
+
+For support and questions, please contact the development team.
+
+---
+
+**Built with ❤️ using React.js and modern web technologies**
